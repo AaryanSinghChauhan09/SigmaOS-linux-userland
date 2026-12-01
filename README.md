@@ -1,8 +1,8 @@
-# SigmaOS-linux-omarchy
+# SigmaOS-linux-userland
 
-> **Omarchy Linux integration layer** — CLI command surface, keybindings, theme orchestration.
+> **SigmaOS Linux integration layer** — CLI command surface, keybindings, theme orchestration.
 
-Implements the `omarchy` command model: `theme`, `refresh`, `install`, `update`, `menu`,
+Implements the `sigmaos` command model: `theme`, `refresh`, `install`, `update`, `menu`,
 `restart`, `lock`, `screenshot`, `open`, and `config` subcommands.
 
 ## Quickstart
@@ -15,7 +15,7 @@ cargo check  # verify compilation
 ## API Surface
 
 ```rust
-use sigmaos_linux_omarchy::{parse_command, Command, ThemeAction};
+use sigmaos_linux_userland::{parse_command, Command, ThemeAction};
 
 let cmd = parse_command(&["theme", "set", "nord"])?;
 // => Command::Theme { action: ThemeAction::Set("nord".into()) }

@@ -1,6 +1,6 @@
-use sigmaos_linux_omarchy::{
+use sigmaos_linux_userland::{
     AudioControl, BatteryInfo, BatteryStatus, BrightnessControl, CaptureEngine, CaptureTarget,
-    Clipboard, DebugLogger, FontEntry, FontManager, LogLevel, OmarchyConfig, ThemeManager,
+    Clipboard, DebugLogger, FontEntry, FontManager, LogLevel, SigmaOSConfig, ThemeManager,
     ThemePreset, UpdateManager, UpdatePackage,
 };
 
@@ -89,7 +89,7 @@ fn test_theme_apply_aaa() {
 #[test]
 fn test_config_set_get_aaa() {
     // Arrange
-    let mut cfg = OmarchyConfig::new();
+    let mut cfg = SigmaOSConfig::new();
     // Act
     cfg.set("bar.position", "top");
     // Assert
@@ -162,7 +162,7 @@ fn test_debug_logger_level_filter_aaa() {
 #[test]
 fn test_ai_catalog_list_and_find_aaa() {
     // Arrange
-    let catalog = sigmaos_linux_omarchy::AiCatalog::new();
+    let catalog = sigmaos_linux_userland::AiCatalog::new();
     // Act
     let models = catalog.list_models();
     let found = catalog.find("deepseek-coder-v2");
@@ -175,8 +175,8 @@ fn test_ai_catalog_list_and_find_aaa() {
 #[test]
 fn test_tunnel_manager_toggle_aaa() {
     // Arrange
-    let mut mgr = sigmaos_linux_omarchy::TunnelManager::new();
-    mgr.add(sigmaos_linux_omarchy::SshTunnel {
+    let mut mgr = sigmaos_linux_userland::TunnelManager::new();
+    mgr.add(sigmaos_linux_userland::SshTunnel {
         name: "dev-db".into(),
         local_port: 5433,
         remote_host: "10.0.0.1".into(),
@@ -195,7 +195,7 @@ fn test_tunnel_manager_toggle_aaa() {
 #[test]
 fn test_plugin_marketplace_install_aaa() {
     // Arrange
-    let mut marketplace = sigmaos_linux_omarchy::PluginMarketplace::new();
+    let mut marketplace = sigmaos_linux_userland::PluginMarketplace::new();
     // Act
     let initial_installed = marketplace.installed_plugins().len();
     marketplace.install("audio-tuner").unwrap();
@@ -207,12 +207,12 @@ fn test_plugin_marketplace_install_aaa() {
 #[test]
 fn test_self_healing_engine_fix_all_aaa() {
     // Arrange
-    let mut engine = sigmaos_linux_omarchy::SelfHealingEngine::new();
-    engine.add_issue(sigmaos_linux_omarchy::SystemIssue::StaleLock(
+    let mut engine = sigmaos_linux_userland::SelfHealingEngine::new();
+    engine.add_issue(sigmaos_linux_userland::SystemIssue::StaleLock(
         "/var/lib/pacman/db.lck".into(),
     ));
-    engine.add_issue(sigmaos_linux_omarchy::SystemIssue::MissingBinary(
-        "omarchy-shell".into(),
+    engine.add_issue(sigmaos_linux_userland::SystemIssue::MissingBinary(
+        "sigmaos-shell".into(),
     ));
     // Act
     let fixes = engine.fix_all();

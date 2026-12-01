@@ -1,6 +1,6 @@
 [component]
-name = "SigmaOS-linux-omarchy"
-description = "SigmaOS component SigmaOS-linux-omarchy"
+name = "SigmaOS-linux-userland"
+description = "SigmaOS component SigmaOS-linux-userland"
 version = "0.1.0"
 tier = 4
 

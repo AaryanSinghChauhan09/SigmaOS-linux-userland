@@ -48,5 +48,5 @@ jobs:
       - name: Run tests
         run: cargo test --all
 
-      - name: Verify omarchy-shell binary exists
-        run: test -f target/release/omarchy-shell
+      - name: Verify sigmaos-shell binary exists
+        run: test -f target/release/sigmaos-shell

@@ -1,16 +1,16 @@
-//! SigmaOS-linux-omarchy: Omarchy desktop integration layer.
+//! SigmaOS-linux-userland: SigmaOS desktop integration layer.
 //!
-//! Real implementation of the Omarchy user-facing model:
-//! - `omarchy` CLI command surface (theme, refresh, install, update,
+//! Real implementation of the SigmaOS user-facing model:
+//! - `sigmaos` CLI command surface (theme, refresh, install, update,
 //!   menu, restart, shutdown, lock, screenshot)
-//! - keybind -> hyprland dispatch map (Omarchy defaults)
+//! - keybind -> hyprland dispatch map (SigmaOS defaults)
 //! - theme switch orchestration across components
 //!
 //! Replaces the Supervisor/Config placeholder.
 
 use std::fmt;
 
-/// Omarchy CLI subcommands.
+/// SigmaOS CLI subcommands.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Command {
     Theme {
@@ -83,7 +83,7 @@ impl fmt::Display for ParseError {
 
 impl std::error::Error for ParseError {}
 
-/// Parse `omarchy <args>` argv (excluding argv[0]).
+/// Parse `sigmaos <args>` argv (excluding argv[0]).
 pub fn parse_command(args: &[&str]) -> Result<Command, ParseError> {
     if args.is_empty() {
         return Err(ParseError::EmptyArgs);
@@ -152,7 +152,7 @@ pub fn parse_command(args: &[&str]) -> Result<Command, ParseError> {
     }
 }
 
-/// Omarchy default keybinds: mods+key -> dispatch command.
+/// SigmaOS default keybinds: mods+key -> dispatch command.
 /// (SUPER = modm, SHIFT, ALT, CTRL)
 pub fn default_keybinds() -> Vec<(&'static str, &'static str, &'static str)> {
     vec![
@@ -180,7 +180,7 @@ pub fn render_binds() -> String {
     let mut out = String::new();
     for (mods, key, action) in default_keybinds() {
         out.push_str(&format!(
-            "bind = {}, {}, exec, omarchy {}\n",
+            "bind = {}, {}, exec, sigmaos {}\n",
             mods.replace(' ', "+"),
             key,
             action
@@ -191,7 +191,7 @@ pub fn render_binds() -> String {
 
 /// The integration facade: maps parsed commands to component actions.
 #[derive(Debug, Default)]
-pub struct OmarchyShell {
+pub struct SigmaOSShell {
     /// currently applied theme name
     pub theme: Option<String>,
     /// ordered list of known theme names for next/prev
@@ -207,7 +207,7 @@ pub enum ShellAction {
     Unknown,
 }
 
-impl OmarchyShell {
+impl SigmaOSShell {
     pub fn new() -> Self {
         Self::default()
     }
@@ -325,7 +325,7 @@ mod tests {
         let binds = render_binds();
         // Assert
         assert!(binds.contains("SUPER+SHIFT, Return"));
-        assert!(binds.contains("exec, omarchy terminal"));
+        assert!(binds.contains("exec, sigmaos terminal"));
         assert!(binds.contains("workspace-1"));
         assert!(default_keybinds().len() >= 10);
     }
@@ -333,21 +333,21 @@ mod tests {
     #[test]
     fn test_theme_cycle_wraps_aaa() {
         // Arrange
-        let mut sh = OmarchyShell::new();
+        let mut sh = SigmaOSShell::new();
         sh.themes = vec!["nord".into(), "catppuccin".into(), "tokyo".into()];
         sh.theme = Some("tokyo".into());
         // Act & Assert: next from tokyo wraps to nord
         assert_eq!(sh.cycle_theme(1), Some("nord".into()));
         assert_eq!(sh.cycle_theme(-1), Some("catppuccin".into()));
         // empty themes → None
-        let empty = OmarchyShell::new();
+        let empty = SigmaOSShell::new();
         assert_eq!(empty.cycle_theme(1), None);
     }
 
     #[test]
     fn test_resolve_routes_theme_vs_exec_aaa() {
         // Arrange
-        let mut sh = OmarchyShell::new();
+        let mut sh = SigmaOSShell::new();
         sh.themes = vec!["a".into(), "b".into()];
         // Act
         let a = sh.resolve(Command::Theme {
@@ -605,11 +605,11 @@ impl Default for ThemeManager {
 // === CONFIG ===
 // ============================================================
 
-pub struct OmarchyConfig {
+pub struct SigmaOSConfig {
     entries: std::collections::HashMap<String, String>,
 }
 
-impl OmarchyConfig {
+impl SigmaOSConfig {
     pub fn new() -> Self {
         Self {
             entries: std::collections::HashMap::new(),
@@ -637,7 +637,7 @@ impl OmarchyConfig {
     }
 }
 
-impl Default for OmarchyConfig {
+impl Default for SigmaOSConfig {
     fn default() -> Self {
         Self::new()
     }
@@ -842,7 +842,7 @@ impl DebugLogger {
 }
 
 // ============================================================
-// === LOCAL AI CATALOG (inspired by omacom/omarchy-local-ai) ===
+// === LOCAL AI CATALOG (inspired by omacom/sigmaos-local-ai) ===
 // ============================================================
 
 #[derive(Debug, Clone, PartialEq)]
@@ -903,7 +903,7 @@ impl Default for AiCatalog {
 }
 
 // ============================================================
-// === PORT FORWARD TUNNEL (inspired by omacom/omarchy-port-forward-plugin) ===
+// === PORT FORWARD TUNNEL (inspired by omacom/sigmaos-port-forward-plugin) ===
 // ============================================================
 
 #[derive(Debug, Clone)]
@@ -955,7 +955,7 @@ impl Default for TunnelManager {
 }
 
 // ============================================================
-// === PLUGIN MARKETPLACE (inspired by omacom/omarchy-plugin-marketplace) ===
+// === PLUGIN MARKETPLACE (inspired by omacom/sigmaos-plugin-marketplace) ===
 // ============================================================
 
 #[derive(Debug, Clone)]

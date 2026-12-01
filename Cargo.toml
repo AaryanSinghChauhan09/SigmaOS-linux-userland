@@ -1,15 +1,15 @@
 [package]
-name = "sigmaos_linux_omarchy"
+name = "sigmaos_linux_userland"
 version = "0.1.0"
 edition = "2021"
-default-run = "omarchy-shell"
+default-run = "sigmaos-shell"
 
 [lib]
-name = "sigmaos_linux_omarchy"
+name = "sigmaos_linux_userland"
 path = "src/lib.rs"
 
 [[bin]]
-name = "omarchy-shell"
+name = "sigmaos-shell"
 path = "src/main.rs"
 
 [dependencies]

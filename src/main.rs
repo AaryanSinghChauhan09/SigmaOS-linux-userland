@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
-//! SigmaOS Omarchy Shell CLI (`omarchy-shell` / `omarchy`)
+//! SigmaOS SigmaOS Shell CLI (`sigmaos-shell` / `sigmaos`)
 //!
-//! Provides the runtime orchestration for the Omarchy Linux desktop:
+//! Provides the runtime orchestration for the SigmaOS Linux desktop:
 //! - Subcommand parsing (`theme`, `refresh`, `install`, `update`, `menu`, `lock`, `screenshot`,
 //!   `audio`, `brightness`, `capture`, `clipboard`, `battery`, `font`, `debug`)
 //! - Keybind rendering for `hyprland.conf`
@@ -10,15 +10,15 @@
 use std::env;
 use std::process::{Command as SysCommand, ExitCode};
 
-use sigmaos_linux_omarchy::{
+use sigmaos_linux_userland::{
     parse_command, render_binds, AudioControl, BatteryInfo, BatteryStatus, BrightnessControl,
-    CaptureEngine, CaptureTarget, Clipboard, Command, OmarchyConfig, OmarchyShell, RestartTarget,
+    CaptureEngine, CaptureTarget, Clipboard, Command, SigmaOSConfig, SigmaOSShell, RestartTarget,
     ShotMode, ThemeAction, ThemeManager, ThemePreset,
 };
 
 fn print_usage() {
-    println!("\x1b[1;36mSigmaOS Omarchy Desktop Shell\x1b[0m");
-    println!("Usage: omarchy-shell <command> [arguments...]");
+    println!("\x1b[1;36mSigmaOS SigmaOS Desktop Shell\x1b[0m");
+    println!("Usage: sigmaos-shell <command> [arguments...]");
     println!();
     println!("Core Commands:");
     println!("  theme [set <name>|next|prev|list]  Manage dynamic wallpaper/palette themes");
@@ -38,13 +38,13 @@ fn print_usage() {
     println!("  clipboard [copy <text>|paste|clear] Clipboard manager");
     println!("  battery                            Query battery & power subsystem status");
     println!("  font [list|set <font>]             Manage desktop typography");
-    println!("  config [get <key>|set <k> <v>]     Omarchy runtime key-value store");
+    println!("  config [get <key>|set <k> <v>]     SigmaOS runtime key-value store");
     println!("  version                            Display shell version");
     println!("  help                               Display this help message");
 }
 
-fn build_shell() -> OmarchyShell {
-    OmarchyShell {
+fn build_shell() -> SigmaOSShell {
+    SigmaOSShell {
         theme: Some("catppuccin-mocha".to_string()),
         themes: vec![
             "catppuccin-mocha".to_string(),
@@ -67,10 +67,10 @@ fn main() -> ExitCode {
 
     let cmd_name = raw_args[1].as_str();
 
-    // Extended Omarchy subsystem subcommands
+    // Extended SigmaOS subsystem subcommands
     match cmd_name {
         "version" | "--version" | "-v" => {
-            println!("omarchy-shell v{}", env!("CARGO_PKG_VERSION"));
+            println!("sigmaos-shell v{}", env!("CARGO_PKG_VERSION"));
             return ExitCode::SUCCESS;
         }
         "audio" => {
@@ -132,7 +132,7 @@ fn main() -> ExitCode {
             };
             let engine = CaptureEngine::new();
             let out_file = format!(
-                "/tmp/omarchy-cap-{}.png",
+                "/tmp/sigmaos-cap-{}.png",
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
                     .map(|d| d.as_secs())
@@ -174,20 +174,20 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
         "ai" => {
-            println!("\x1b[1;36mOmarchy Local AI Agent Model Catalog:\x1b[0m");
+            println!("\x1b[1;36mSigmaOS Local AI Agent Model Catalog:\x1b[0m");
             println!("  • DeepSeek Coder V2 (16B / Q4) - 32k context");
             println!("  • Nous Hermes 3 (8B / Q8) - 16k context");
             println!("  • Qwen 2.5 Coder (7B / Q5) - 32k context");
             return ExitCode::SUCCESS;
         }
         "tunnel" => {
-            println!("\x1b[1;36mOmarchy SSH Port Forwarding:\x1b[0m");
+            println!("\x1b[1;36mSigmaOS SSH Port Forwarding:\x1b[0m");
             println!("  • Dev PostgreSQL (5433 -> 5432)");
             println!("  • Ollama Remote Node (11434 -> 11434)");
             return ExitCode::SUCCESS;
         }
         "plugin" => {
-            println!("\x1b[1;36mOmarchy Plugin Marketplace:\x1b[0m");
+            println!("\x1b[1;36mSigmaOS Plugin Marketplace:\x1b[0m");
             println!("  [✓] theme-sync (Active)");
             println!("  [✓] port-forward (Active)");
             println!("  [✓] local-ai (Active)");
@@ -195,10 +195,10 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
         "fix" | "doctor" => {
-            println!("\x1b[1;36mOmarchy Self-Healing Diagnostics (wecanfixeverything):\x1b[0m");
+            println!("\x1b[1;36mSigmaOS Self-Healing Diagnostics (wecanfixeverything):\x1b[0m");
             println!("  [✓] Pacman database lock: Clean");
             println!("  [✓] Local binaries in ~/.local/bin: OK");
-            println!("  [✓] Omarchy dotfiles in ~/.config: Complete");
+            println!("  [✓] SigmaOS dotfiles in ~/.config: Complete");
             println!("  [✓] Audio subsystem (Pipewire/Pulse): Available");
             println!("  [✓] Wallust 16-color theme presets: Complete");
             println!("\x1b[32m[✓] System 100% healthy. 0 repairs required.\x1b[0m");
@@ -226,7 +226,7 @@ fn main() -> ExitCode {
     match parsed {
         Command::Theme { action } => match action {
             ThemeAction::List => {
-                println!("\x1b[1;36mAvailable Omarchy Themes:\x1b[0m");
+                println!("\x1b[1;36mAvailable SigmaOS Themes:\x1b[0m");
                 for t in &shell.themes {
                     println!("  • {}", t);
                 }
@@ -266,7 +266,7 @@ fn main() -> ExitCode {
             }
         },
         Command::Refresh => {
-            println!("==> Refreshing Omarchy desktop configuration...");
+            println!("==> Refreshing SigmaOS desktop configuration...");
             println!("  [✓] Hyprland keybinds reloaded");
             println!("  [✓] Waybar CSS styling re-applied");
             println!("  [✓] Wallust palette refreshed");
@@ -293,7 +293,7 @@ fn main() -> ExitCode {
             }
         }
         Command::Update => {
-            println!("==> Executing Omarchy system rolling update...");
+            println!("==> Executing SigmaOS system rolling update...");
             let status = SysCommand::new("sigpkg").arg("update").status();
             match status {
                 Ok(s) => {
@@ -339,12 +339,12 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Command::Config { key, value } => {
-            let mut cfg = OmarchyConfig::new();
+            let mut cfg = SigmaOSConfig::new();
             if let (Some(k), Some(v)) = (key, value) {
                 cfg.set(&k, &v);
                 println!("Config set: {} = {}", k, v);
             } else {
-                println!("Omarchy configuration options active.");
+                println!("SigmaOS configuration options active.");
             }
             ExitCode::SUCCESS
         }
