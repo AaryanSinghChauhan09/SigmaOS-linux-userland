@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-linux-userland: SigmaOS desktop integration layer.
 //!
 //! Real implementation of the SigmaOS user-facing model:
