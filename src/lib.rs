@@ -844,7 +844,7 @@ impl DebugLogger {
 }
 
 // ============================================================
-// === LOCAL AI CATALOG (inspired by omacom/sigmaos-local-ai) ===
+// === LOCAL AI CATALOG (inspired by AaryanSinghChauhan09/sigmaos-local-ai) ===
 // ============================================================
 
 #[derive(Debug, Clone, PartialEq)]
@@ -905,7 +905,7 @@ impl Default for AiCatalog {
 }
 
 // ============================================================
-// === PORT FORWARD TUNNEL (inspired by omacom/sigmaos-port-forward-plugin) ===
+// === PORT FORWARD TUNNEL (inspired by AaryanSinghChauhan09/sigmaos-port-forward-plugin) ===
 // ============================================================
 
 #[derive(Debug, Clone)]
@@ -957,7 +957,7 @@ impl Default for TunnelManager {
 }
 
 // ============================================================
-// === PLUGIN MARKETPLACE (inspired by omacom/sigmaos-plugin-marketplace) ===
+// === PLUGIN MARKETPLACE (inspired by AaryanSinghChauhan09/sigmaos-plugin-marketplace) ===
 // ============================================================
 
 #[derive(Debug, Clone)]
@@ -979,13 +979,13 @@ impl PluginMarketplace {
                 PluginInfo {
                     id: "theme-sync".into(),
                     name: "Theme Sync Broadcaster".into(),
-                    author: "Omacom".into(),
+                    author: "AaryanSinghChauhan09".into(),
                     installed: true,
                 },
                 PluginInfo {
                     id: "port-forward".into(),
                     name: "SSH Port Forward Drawer".into(),
-                    author: "Omacom".into(),
+                    author: "AaryanSinghChauhan09".into(),
                     installed: true,
                 },
                 PluginInfo {
@@ -997,7 +997,7 @@ impl PluginMarketplace {
                 PluginInfo {
                     id: "audio-tuner".into(),
                     name: "Speaker DSP Tuner".into(),
-                    author: "Omacom".into(),
+                    author: "AaryanSinghChauhan09".into(),
                     installed: false,
                 },
             ],
@@ -1029,7 +1029,7 @@ impl Default for PluginMarketplace {
 }
 
 // ============================================================
-// === SELF-HEALING ENGINE (inspired by omacom/wecanfixeverything) ===
+// === SELF-HEALING ENGINE (inspired by AaryanSinghChauhan09/wecanfixeverything) ===
 // ============================================================
 
 #[derive(Debug, Clone, PartialEq)]
