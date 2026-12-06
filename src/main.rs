@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS SigmaOS Shell CLI (`sigmaos-shell` / `sigmaos`)
 //!
 //! Provides the runtime orchestration for the SigmaOS Linux desktop:
