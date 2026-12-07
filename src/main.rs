@@ -12,8 +12,8 @@ use std::process::{Command as SysCommand, ExitCode};
 
 use sigmaos_linux_userland::{
     parse_command, render_binds, AudioControl, BatteryInfo, BatteryStatus, BrightnessControl,
-    CaptureEngine, CaptureTarget, Clipboard, Command, SigmaOSConfig, SigmaOSShell, RestartTarget,
-    ShotMode, ThemeAction, ThemeManager, ThemePreset,
+    CaptureEngine, CaptureTarget, Clipboard, Command, RestartTarget, ShotMode, SigmaOSConfig,
+    SigmaOSShell, ThemeAction, ThemeManager, ThemePreset,
 };
 
 fn print_usage() {
