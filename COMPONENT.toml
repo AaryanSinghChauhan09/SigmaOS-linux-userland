@@ -1,6 +1,6 @@
 [component]
 name = "SigmaOS-linux-userland"
-description = "SigmaOS component SigmaOS-linux-userland"
+description = "CLI command surface, keybindings, theme orchestration"
 version = "0.1.0"
 tier = 4
 
