@@ -1,6 +1,6 @@
 # SigmaOS-linux-userland
 
-SigmaOS component SigmaOS-linux-userland
+CLI command surface, keybindings, theme orchestration.
 
 ## Overview
 
