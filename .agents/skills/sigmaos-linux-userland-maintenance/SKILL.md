@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-linux-userland` code, tests, manifest
 | **Category** | Utilities |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 4 |
 | **Provides** | None declared |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** 22 tests (6 unit + 16 integration) passing with cargo test --offline
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 0314132; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
