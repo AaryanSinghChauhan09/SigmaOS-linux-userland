@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS component SigmaOS-linux-userland
+- **Description:** CLI command surface, keybindings, theme orchestration
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-linux-userland` · Version `0.1.0` · Kind `messaging` · Category `Messaging`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
