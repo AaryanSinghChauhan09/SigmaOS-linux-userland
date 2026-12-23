@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-linux-userland` code, tests, manifest
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 4 |
-| **Provides** | None declared |
+| **Provides** | "sigmaos-linux-userland", "sigmaos-shell" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
