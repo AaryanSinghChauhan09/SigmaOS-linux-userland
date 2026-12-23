@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-linux-userland"
 description = "CLI command surface, keybindings, theme orchestration"
+license = "GPL-3.0-or-later"
 version = "0.1.0"
 tier = 4
 
