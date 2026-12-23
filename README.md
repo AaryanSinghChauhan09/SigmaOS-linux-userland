@@ -4,6 +4,7 @@
 - **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~1434 non-empty LOC
 - **Tests:** `tests/` present
+- **Provides:** `sigmaos-linux-userland`, `sigmaos-shell`
 
 ## CLI
 
