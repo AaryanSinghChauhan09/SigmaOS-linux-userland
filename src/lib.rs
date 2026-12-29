@@ -244,124 +244,6 @@ impl SigmaOSShell {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_parse_theme_set_and_cycle_aaa() {
-        // Arrange & Act
-        let set = parse_command(&["theme", "tokyo-night"]).unwrap();
-        let next = parse_command(&["theme", "next"]).unwrap();
-        // Assert
-        assert_eq!(
-            set,
-            Command::Theme {
-                action: ThemeAction::Set("tokyo-night".into())
-            }
-        );
-        assert_eq!(
-            next,
-            Command::Theme {
-                action: ThemeAction::Next
-            }
-        );
-    }
-
-    #[test]
-    fn test_parse_common_commands_aaa() {
-        // Arrange & Act & Assert
-        assert_eq!(parse_command(&["refresh"]).unwrap(), Command::Refresh);
-        assert_eq!(
-            parse_command(&["install", "firefox"]).unwrap(),
-            Command::Install {
-                pkg: "firefox".into()
-            }
-        );
-        assert_eq!(parse_command(&["update"]).unwrap(), Command::Update);
-        assert_eq!(
-            parse_command(&["screenshot", "window"]).unwrap(),
-            Command::Screenshot {
-                mode: ShotMode::Window
-            }
-        );
-        assert_eq!(
-            parse_command(&["restart", "system"]).unwrap(),
-            Command::Restart {
-                target: RestartTarget::System
-            }
-        );
-        assert_eq!(
-            parse_command(&["menu", "apps"]).unwrap(),
-            Command::Menu {
-                pane: "apps".into()
-            }
-        );
-    }
-
-    #[test]
-    fn test_parse_errors_fail_fast_aaa() {
-        // Arrange & Act & Assert
-        assert!(matches!(parse_command(&[]), Err(ParseError::EmptyArgs)));
-        assert!(matches!(
-            parse_command(&["bogus"]),
-            Err(ParseError::UnknownCommand(_))
-        ));
-        assert!(matches!(
-            parse_command(&["install"]),
-            Err(ParseError::MissingArg { .. })
-        ));
-        assert!(matches!(
-            parse_command(&["theme"]),
-            Err(ParseError::BadThemeAction(_))
-        ));
-        assert!(matches!(
-            parse_command(&["open"]),
-            Err(ParseError::MissingArg { .. })
-        ));
-    }
-
-    #[test]
-    fn test_default_keybinds_render_aaa() {
-        // Arrange & Act
-        let binds = render_binds();
-        // Assert
-        assert!(binds.contains("SUPER+SHIFT, Return"));
-        assert!(binds.contains("exec, sigmaos terminal"));
-        assert!(binds.contains("workspace-1"));
-        assert!(default_keybinds().len() >= 10);
-    }
-
-    #[test]
-    fn test_theme_cycle_wraps_aaa() {
-        // Arrange
-        let mut sh = SigmaOSShell::new();
-        sh.themes = vec!["nord".into(), "catppuccin".into(), "tokyo".into()];
-        sh.theme = Some("tokyo".into());
-        // Act & Assert: next from tokyo wraps to nord
-        assert_eq!(sh.cycle_theme(1), Some("nord".into()));
-        assert_eq!(sh.cycle_theme(-1), Some("catppuccin".into()));
-        // empty themes → None
-        let empty = SigmaOSShell::new();
-        assert_eq!(empty.cycle_theme(1), None);
-    }
-
-    #[test]
-    fn test_resolve_routes_theme_vs_exec_aaa() {
-        // Arrange
-        let mut sh = SigmaOSShell::new();
-        sh.themes = vec!["a".into(), "b".into()];
-        // Act
-        let a = sh.resolve(Command::Theme {
-            action: ThemeAction::Next,
-        });
-        let b = sh.resolve(Command::Refresh);
-        // Assert
-        assert_eq!(a, ShellAction::CycleTheme { dir: 1 });
-        assert_eq!(b, ShellAction::ExecCommand(Command::Refresh));
-    }
-}
-
 // ============================================================
 // === AUDIO ===
 // ============================================================
@@ -1074,5 +956,123 @@ impl SelfHealingEngine {
 impl Default for SelfHealingEngine {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_parse_theme_set_and_cycle_aaa() {
+        // Arrange & Act
+        let set = parse_command(&["theme", "tokyo-night"]).unwrap();
+        let next = parse_command(&["theme", "next"]).unwrap();
+        // Assert
+        assert_eq!(
+            set,
+            Command::Theme {
+                action: ThemeAction::Set("tokyo-night".into())
+            }
+        );
+        assert_eq!(
+            next,
+            Command::Theme {
+                action: ThemeAction::Next
+            }
+        );
+    }
+
+    #[test]
+    fn test_parse_common_commands_aaa() {
+        // Arrange & Act & Assert
+        assert_eq!(parse_command(&["refresh"]).unwrap(), Command::Refresh);
+        assert_eq!(
+            parse_command(&["install", "firefox"]).unwrap(),
+            Command::Install {
+                pkg: "firefox".into()
+            }
+        );
+        assert_eq!(parse_command(&["update"]).unwrap(), Command::Update);
+        assert_eq!(
+            parse_command(&["screenshot", "window"]).unwrap(),
+            Command::Screenshot {
+                mode: ShotMode::Window
+            }
+        );
+        assert_eq!(
+            parse_command(&["restart", "system"]).unwrap(),
+            Command::Restart {
+                target: RestartTarget::System
+            }
+        );
+        assert_eq!(
+            parse_command(&["menu", "apps"]).unwrap(),
+            Command::Menu {
+                pane: "apps".into()
+            }
+        );
+    }
+
+    #[test]
+    fn test_parse_errors_fail_fast_aaa() {
+        // Arrange & Act & Assert
+        assert!(matches!(parse_command(&[]), Err(ParseError::EmptyArgs)));
+        assert!(matches!(
+            parse_command(&["bogus"]),
+            Err(ParseError::UnknownCommand(_))
+        ));
+        assert!(matches!(
+            parse_command(&["install"]),
+            Err(ParseError::MissingArg { .. })
+        ));
+        assert!(matches!(
+            parse_command(&["theme"]),
+            Err(ParseError::BadThemeAction(_))
+        ));
+        assert!(matches!(
+            parse_command(&["open"]),
+            Err(ParseError::MissingArg { .. })
+        ));
+    }
+
+    #[test]
+    fn test_default_keybinds_render_aaa() {
+        // Arrange & Act
+        let binds = render_binds();
+        // Assert
+        assert!(binds.contains("SUPER+SHIFT, Return"));
+        assert!(binds.contains("exec, sigmaos terminal"));
+        assert!(binds.contains("workspace-1"));
+        assert!(default_keybinds().len() >= 10);
+    }
+
+    #[test]
+    fn test_theme_cycle_wraps_aaa() {
+        // Arrange
+        let mut sh = SigmaOSShell::new();
+        sh.themes = vec!["nord".into(), "catppuccin".into(), "tokyo".into()];
+        sh.theme = Some("tokyo".into());
+        // Act & Assert: next from tokyo wraps to nord
+        assert_eq!(sh.cycle_theme(1), Some("nord".into()));
+        assert_eq!(sh.cycle_theme(-1), Some("catppuccin".into()));
+        // empty themes → None
+        let empty = SigmaOSShell::new();
+        assert_eq!(empty.cycle_theme(1), None);
+    }
+
+    #[test]
+    fn test_resolve_routes_theme_vs_exec_aaa() {
+        // Arrange
+        let mut sh = SigmaOSShell::new();
+        sh.themes = vec!["a".into(), "b".into()];
+        // Act
+        let a = sh.resolve(Command::Theme {
+            action: ThemeAction::Next,
+        });
+        let b = sh.resolve(Command::Refresh);
+        // Assert
+        assert_eq!(a, ShellAction::CycleTheme { dir: 1 });
+        assert_eq!(b, ShellAction::ExecCommand(Command::Refresh));
     }
 }
