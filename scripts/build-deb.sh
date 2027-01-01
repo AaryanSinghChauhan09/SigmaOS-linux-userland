@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: CLI command surface, keybindings, theme orchestration
- CLI command surface, keybindings, theme orchestration
+ SigmaOS component: CLI command surface, keybindings, theme orchestration
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
