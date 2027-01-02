@@ -1,6 +1,7 @@
 ## SigmaOS-linux-userland
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-linux-userland — Development Plan
 - [linux-sigmaos_Wiki](linux-sigmaos_Wiki.md) — SigmaOS-linux-userland Component Wiki
 
 ## Fleet
